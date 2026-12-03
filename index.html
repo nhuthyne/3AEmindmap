@@ -1,0 +1,596 @@
+<!doctype html><html lang="vi-VN" class="transparentSkybridgeBackground desktopSkybridge dark" data-theme="light" style="color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quy trình chăm sóc khách hàng</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script><style>html, body, #root {
+      margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
+      
+    }
+html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}html,body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif!important}button,input,textarea,select{font-family:inherit}html{background-color:transparent}html.chatgptOled.dark,html.mobileSkybridge.dark{background-color:#000}@supports (font: -apple-system-body){html.mobileSkybridge{font:-apple-system-body}}html.desktopSkybridge.dark{background-color:#1e1e1e}html.transparentSkybridgeBackground,html.transparentSkybridgeBackground.dark{background-color:transparent}html.androidSkybridge,html.androidSkybridge body,html.androidSkybridge *{-webkit-tap-highlight-color:rgba(255,255,255,0)}html.androidSkybridge *::selection,html.androidSkybridge *::-moz-selection{background:#fff0;color:inherit}</style><style>
+:root{color-scheme:light;--bg:#fafafa;--panel:#fff;--text:#18181b;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--accent:#18181b;--on:#fff}html[data-theme=dark]{color-scheme:dark;--bg:#111113;--panel:#18181b;--text:#f4f4f5;--muted:#a1a1aa;--line:#34343a;--soft:#242428;--accent:#fafafa;--on:#18181b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 'Be Vietnam Pro',sans-serif}button,input{font:inherit}button{cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 11px;display:inline-flex;align-items:center;gap:6px}button:hover{background:var(--soft)}button.primary{background:var(--accent);color:var(--on)}svg{width:16px;height:16px;flex:none}header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:700;display:flex;align-items:center;gap:9px}.actions{display:flex;gap:6px;flex-wrap:wrap}.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:24px}aside{position:sticky;top:84px;align-self:start}.small{font-size:11px;color:var(--muted)}nav{display:grid;gap:3px;margin:12px 0}nav button{border:0;background:transparent;text-align:left;justify-content:flex-start;width:100%;padding:9px}nav button.active{background:var(--soft);font-weight:600}.num{font-variant-numeric:tabular-nums;color:var(--muted);min-width:24px}main{min-width:0}h1{font-size:25px;letter-spacing:-.8px;margin:0 0 8px;line-height:1.4}h2{font-size:17px;margin:0}p{margin:0 0 12px}.intro{color:var(--muted);max-width:850px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}.stat{background:var(--panel);padding:14px}.stat strong{display:block;font-size:21px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-width:120px;flex:1}.stage{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:12px 0;overflow:hidden;scroll-margin-top:100px}.stagehead{display:flex;align-items:flex-start;gap:10px;padding:16px;border-bottom:1px solid var(--line)}.stagehead .meta{flex:1;min-width:0}.stagehead button{padding:5px}.stagebody{padding:10px 16px 16px}.node{position:relative;margin:5px 0}.nodeLine{display:flex;align-items:flex-start;gap:7px;padding:5px 0}.nodeLine .content{flex:1;min-width:0;overflow-wrap:anywhere}.nodeLine .controls{gap:2px;opacity:.65}.nodeLine:hover .controls{opacity:1}.controls button{padding:4px;border:0;background:transparent}.controls button:hover{background:var(--soft)}.children{margin-left:12px;padding-left:18px;border-left:1px solid var(--line)}.children>.node:before{content:'';position:absolute;left:-18px;top:18px;width:13px;border-top:1px solid var(--line)}.dot{width:7px;height:7px;border:1px solid var(--muted);border-radius:50%;margin:9px 1px 0;flex:none}.branch>.nodeLine .content{font-weight:600}.editable[contenteditable=true]{outline:1px dashed var(--line);border-radius:4px;padding:2px 4px;cursor:text}.editable[contenteditable=true]:focus{outline:1px solid var(--muted);background:var(--soft)}.note{border-top:1px solid var(--line);padding:16px 0;color:var(--muted)}.hidden{display:none!important}.toast{position:fixed;bottom:18px;right:18px;background:var(--accent);color:var(--on);padding:10px 16px;border-radius:8px;z-index:10}.empty{color:var(--muted);padding:12px}.stagehead .time{color:var(--muted);font-size:12px}.stagehead .num{padding-top:4px}.editOnly{display:none}body.edit .editOnly{display:inline-flex}@media(max-width:760px){header{padding:10px 12px}.layout{display:block;padding:14px}aside{position:static}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}.stats{margin:12px 0}.stat{padding:10px}h1{font-size:21px}.stagehead{padding:12px}.stagebody{padding:8px 12px}.children{margin-left:6px;padding-left:12px}.children>.node:before{left:-12px;width:8px}.actions button{font-size:11px}.controls{gap:0!important}}@media print{header,aside,.toolbar,.controls,.editOnly,.toggle,.note{display:none!important}.layout{display:block;padding:0}.stage{break-inside:avoid}.stagebody.hidden{display:block!important}body{background:white;color:black}.stagehead{padding:8px}.stagebody{padding:8px}}
+</style></head><body><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="workflow" class="lucide lucide-workflow"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg> CSKH / Quy trình</div><div class="actions"><button id="theme"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg> Giao diện</button><button id="export"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg> Xuất HTML</button><button id="json"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-json" class="lucide lucide-file-json"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path></svg> JSON</button><button id="import"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg> Nhập</button><button onclick="print()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="printer" class="lucide lucide-printer"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg> In</button><button class="primary" id="edit"><i data-lucide="pencil"></i> Chỉnh sửa</button></div></header><div class="layout"><aside><div class="small">HÀNH TRÌNH KHÁCH HÀNG</div><nav id="nav"></nav><button class="editOnly" id="addStage"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Thêm giai đoạn</button><p class="small" id="saveState">Lưu tự động trên trình duyệt</p></aside><main><h1>Quy trình chăm sóc khách hàng</h1><p class="intro">Từ khi đặt hàng đến khi duy trì quan hệ. Chăm sóc theo trạng thái thực tế của đơn hàng, ưu tiên giải quyết vấn đề trước khi chuyển sang mốc tiếp theo.</p><div class="stats"><div class="stat"><span class="small">Giai đoạn</span><strong id="count">9</strong></div><div class="stat"><span class="small">Nội dung / nhánh</span><strong id="nodes">80</strong></div><div class="stat"><span class="small">Phạm vi</span><strong style="font-size:15px">Đặt hàng → định kỳ</strong></div></div><div class="toolbar"><input id="search" placeholder="Tìm nội dung hoặc tình huống…"><button id="expand">Mở tất cả</button><button id="collapse">Thu gọn</button></div><div id="stages"></div><div class="note"><strong>Nguyên tắc vận hành</strong><p>Không hỏi lại thông tin đã có. Không liên hệ trùng nội dung hoặc khi khách từ chối. Sự cố được xử lý ngay ở bất kỳ giai đoạn nào; tạm dừng tiếp thị khi còn khiếu nại. Mốc thời gian là đề xuất, tính từ ngày nhận hàng trừ khi ghi khác. Không yêu cầu video mở hộp như điều kiện bắt buộc để tiếp nhận khiếu nại. Chỉ liên hệ qua kênh được phép.</p><p>Cơ sở tham chiếu: Lemon &amp; Verhoef (2016); Payne &amp; Frow (2005). Quy trình 9 giai đoạn là thiết kế tác nghiệp đề xuất.</p></div></main></div><input type="file" id="file" accept=".json" hidden=""><div id="toast" class="toast hidden"></div><script id="seed" type="application/json">[["Đã đặt hàng","Khi đơn được ghi nhận",["Gửi lời cảm ơn","Giải đáp thắc mắc còn tồn đọng","Kiểm tra thông tin giao hàng khi có dấu hiệu thiếu hoặc sai","Hỏi ghi chú giao hàng nếu cần",["Đơn COD cần xác nhận",["Gọi hoặc nhắn xác nhận khi đơn có rủi ro hoặc thông tin chưa rõ","Khách muốn hủy → hỗ trợ theo quy định của sàn"]]]],["Trạng thái đang giao","Từ bàn giao vận chuyển đến giao thành công",["Thông báo đã bàn giao vận chuyển và thời gian giao dự kiến nếu hệ thống chưa thông báo",["Đơn sắp giao",["Nhắc khách chuẩn bị nhận hàng nếu cần","Khuyến nghị lưu hình ảnh hoặc video mở hàng để thuận tiện xác minh"]],["Trạng thái giao hàng",[["Thành công",["Chuyển đến giai đoạn 03"]],["Thất bại",[["Do đơn vị vận chuyển",["Gửi tin nhắn hoặc ticket tra soát giao hàng"]],["Do lỗi thông tin",["Xác minh thông tin với khách; đề nghị điều chỉnh nếu còn trong phạm vi xử lý"]],["Do khách từ chối hoặc chưa nhận được",[["Khách xác nhận sẽ nhận",["Phối hợp đơn vị vận chuyển giao lại nếu có thể"]],["Khách không muốn nhận",["Thực hiện quy trình hoàn hàng; ghi nhận nguyên nhân"]]]]]]]]]],["Sau nhận hàng","0–24 giờ sau khi khách nhận",["Gửi lời cảm ơn",["Hỏi thăm tình trạng hàng hóa và đóng gói",[["Đóng gói sơ sài",["Xin lỗi; ghi nhận và phản ánh kho bằng thông tin khách cung cấp"]],["Hàng móp, vỡ hoặc thiếu",[["Chỉ ảnh hưởng vỏ hộp",["Xin lỗi; xác nhận sản phẩm còn nguyên vẹn; phản ánh bộ phận liên quan"]],["Sản phẩm vỡ, nứt, thiếu hoặc không hoạt động",["Xin lỗi; xác minh và chuyển xử lý đổi trả, bổ sung hoặc bảo hành theo chính sách"]]]],["Hàng tốt",["Tiếp tục quy trình"]]]],"Cung cấp tài liệu hướng dẫn sử dụng và lưu ý an toàn","Cung cấp thông tin bảo hành",["Cung cấp kênh hỗ trợ",["Chat tại sàn thương mại điện tử đã mua","Phiếu thông tin hỗ trợ trong đơn hàng nếu có"]]]],["Chăm sóc trải nghiệm đầu","Sau 1–3 ngày",[["Đã mở hàng và sử dụng",["Hỏi khách có gặp khó khăn khi sử dụng không",["Sử dụng bình thường",["Hướng dẫn tính năng hữu ích nếu khách cần"]],["Gặp khó khăn",["Hướng dẫn thao tác hoặc chuyển kỹ thuật"]],["Có dấu hiệu lỗi",["Tiếp nhận và xử lý ngay theo chính sách"]]]],["Chưa sử dụng",["Gửi lưu ý cần thiết nếu chưa gửi; hẹn lại khi khách có nhu cầu"]]]],["Đánh giá mức độ hài lòng","Sau 7 ngày; gộp với giai đoạn 04 nếu phù hợp",[["Đã có phản hồi trải nghiệm tích cực",["Không hỏi lại nội dung đã có; mời đánh giá trung thực, tự nguyện nếu phù hợp"]],["Chưa có phản hồi",["Hỏi một câu ngắn về trải nghiệm nếu chưa liên hệ nhiều lần"]],["Khách chưa hài lòng hoặc còn sự cố",["Ưu tiên xử lý; xác nhận kết quả trước khi mời đánh giá"]]]],["Kiểm tra chất lượng sử dụng","Sau 15–30 ngày; ưu tiên sản phẩm cần bảo dưỡng",["Gửi hướng dẫn vệ sinh, bảo quản theo từng sản phẩm",["Khách phản ánh hiệu suất giảm",["Hỏi biểu hiện cụ thể; hướng dẫn kiểm tra an toàn hoặc chuyển kỹ thuật"]],["Sản phẩm hoạt động tốt hoặc không cần bảo dưỡng",["Không liên hệ thêm nếu không có nội dung hữu ích"]]]],["Chăm sóc và duy trì chất lượng","Sau 3–6 tháng hoặc theo lịch nhà sản xuất",["Nhắc lịch vệ sinh, bảo dưỡng hoặc thay vật tư tiêu hao nếu đến hạn",["Có nhu cầu phụ kiện",["Tư vấn đúng loại tương thích; báo giá khi khách yêu cầu"]],["Có dấu hiệu bất thường",["Chuyển hỗ trợ kỹ thuật hoặc bảo hành"]],"Không gửi nhắc bảo dưỡng cho sản phẩm không có yêu cầu tương ứng"]],["Đảm bảo quyền lợi","Trước hết bảo hành 15–30 ngày; kích hoạt độc lập",["Rà soát sản phẩm còn bảo hành và thời điểm hết hạn","Thông báo thời hạn còn lại nếu có dữ liệu chính xác",["Khách báo lỗi",["Tiếp nhận yêu cầu; hướng dẫn hồ sơ cần thiết và chuyển bảo hành"]],["Không phát sinh yêu cầu",["Cung cấp kênh hỗ trợ sau bảo hành nếu cần"]]]],["Duy trì mối quan hệ","Sau 12 tháng hoặc theo nhu cầu",["Chọn khách có nhu cầu hoặc đồng ý nhận thông tin",["Có nhu cầu mua mới hoặc nâng cấp",["Tư vấn sản phẩm phù hợp; không thúc ép thay sản phẩm còn tốt"]],["Không có nhu cầu",["Dừng tiếp thị; duy trì kênh hỗ trợ"]],["Phát sinh đơn hàng mới",["Khởi động lại từ giai đoạn 01 cho đơn mới"]]]]]</script><script>
+const $=s=>document.querySelector(s),key='cskh-workflow-export-1796311558083';let seed=JSON.parse($('#seed').textContent),data=structuredClone(seed),editing=false,closed=new Set();try{let saved=localStorage.getItem(key);if(saved)data=JSON.parse(saved);document.documentElement.dataset.theme=localStorage.getItem(key+'-theme')||'light'}catch(e){};const icons=()=>{if(window.lucide)lucide.createIcons()};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem(key,JSON.stringify(data));$('#saveState').textContent='Đã lưu trên trình duyệt'}catch(e){$('#saveState').textContent='Không lưu được; hãy xuất HTML hoặc JSON'}}function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');setTimeout(()=>$('#toast').classList.add('hidden'),2200)}function button(icon,action,path,label){return `<button title="${label}" aria-label="${label}" class="${action==='toggle'?'toggle':''}" data-act="${action}" data-path="${path}"><i data-lucide="${icon}"></i>${window.lucide?'':label}</button>`}function nodeList(arr,path){return arr.map((n,i)=>{let p=[...path,i].join('.'),branch=Array.isArray(n);return `<div class="node ${branch?'branch':''}"><div class="nodeLine"><span class="dot"></span><div class="content editable" data-field="node" data-path="${p}" contenteditable="${editing}">${esc(branch?n[0]:n)}</div><div class="controls editOnly">${button('plus','child',p,'Thêm nhánh')}${button('arrow-up','up',p,'Di chuyển lên')}${button('trash-2','remove',p,'Xóa')}</div></div>${branch?`<div class="children">${nodeList(n[1],[...path,i,1])}</div>`:''}</div>`}).join('')}function count(a){return a.reduce((s,n)=>s+1+(Array.isArray(n)?count(n[1]):0),0)}function render(){let q=$('#search').value.trim().toLowerCase();$('#count').textContent=data.length;$('#nodes').textContent=data.reduce((s,x)=>s+count(x[2]),0);$('#nav').innerHTML=data.map((s,i)=>`<button data-jump="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span>${esc(s[0])}</button>`).join('');$('#stages').innerHTML=data.map((s,i)=>{if(q&&!JSON.stringify(s).toLowerCase().includes(q))return '';return `<section class="stage" id="stage${i}"><div class="stagehead"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h2 class="editable" data-field="stage" data-path="${i}.0" contenteditable="${editing}">${esc(s[0])}</h2><div class="time editable" data-field="stage" data-path="${i}.1" contenteditable="${editing}">${esc(s[1])}</div></div><div class="controls editOnly">${button('arrow-up','upStage',i,'Đưa lên')}${button('trash-2','removeStage',i,'Xóa giai đoạn')}</div>${button(closed.has(i)?'chevron-down':'chevron-up','toggle',i,'Thu gọn / mở')}</div><div class="stagebody ${closed.has(i)&&!q?'hidden':''}">${nodeList(s[2],[i,2])}<button class="editOnly" data-act="addRoot" data-path="${i}">+ Thêm nội dung</button></div></section>`}).join('')||'<div class="empty">Không có kết quả.</div>';icons()}function at(p){return p.reduce((a,i)=>a[i],data)}function parent(p){return at(p.slice(0,-1))}function update(){save();render()}document.addEventListener('click',e=>{let b=e.target.closest('[data-act],[data-jump]');if(!b)return;if(b.dataset.jump!==undefined){$('#search').value='';closed.delete(+b.dataset.jump);render();document.getElementById('stage'+b.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}let p=b.dataset.path.split('.').map(Number),i=p.at(-1),a=b.dataset.act;if(a==='toggle'){closed.has(i)?closed.delete(i):closed.add(i);render();return}if(!editing)return;let par=parent(p),n=at(p);if(a==='child'){if(Array.isArray(n))n[1].push('Nội dung mới');else par[i]=[n,['Nội dung mới']]}if(a==='remove'&&confirm('Xóa nội dung và các nhánh con?'))par.splice(i,1);if(a==='up'&&i>0)[par[i-1],par[i]]=[par[i],par[i-1]];if(a==='addRoot')data[i][2].push('Nội dung mới');if(a==='removeStage'&&confirm('Xóa toàn bộ giai đoạn?'))data.splice(i,1);if(a==='upStage'&&i>0)[data[i-1],data[i]]=[data[i],data[i-1]];update()});document.addEventListener('focusout',e=>{let el=e.target;if(!editing||!el.dataset.field)return;let p=el.dataset.path.split('.').map(Number),par=parent(p),i=p.at(-1),v=el.textContent.trim()||'Nội dung mới';if(el.dataset.field==='node'&&Array.isArray(par[i]))par[i][0]=v;else par[i]=v;save()});document.addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key==='Enter'){e.preventDefault();e.target.blur()}});$('#edit').onclick=()=>{editing=!editing;document.body.classList.toggle('edit',editing);$('#edit').innerHTML=editing?'Hoàn tất chỉnh sửa':'<i data-lucide="pencil"></i> Chỉnh sửa';render()};$('#addStage').onclick=()=>{data.push(['Giai đoạn mới','Thời điểm', ['Nội dung mới']]);update();document.getElementById('stage'+(data.length-1)).scrollIntoView()};$('#search').oninput=render;$('#expand').onclick=()=>{closed.clear();render()};$('#collapse').onclick=()=>{closed=new Set(data.map((_,i)=>i));render()};$('#theme').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem(key+'-theme',t)}catch(e){}};function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('#json').onclick=()=>download('cskh-du-lieu.json',JSON.stringify(data,null,2),'application/json');$('#export').onclick=()=>{let clone=document.documentElement.cloneNode(true);clone.querySelector('#seed').textContent=JSON.stringify(data).replace(/</g,'\\u003c');clone.querySelector('#stages').innerHTML='';clone.querySelector('#nav').innerHTML='';clone.querySelector('body').classList.remove('edit');clone.querySelector('#edit').innerHTML='<i data-lucide="pencil"></i> Chỉnh sửa';let html='<!doctype html>'+clone.outerHTML;html=html.replace("key='cskh-workflow-v1'","key='cskh-workflow-export-"+Date.now()+"'");download('quy-trinh-cskh-da-chinh-sua.html',html,'text/html')};$('#import').onclick=()=>$('#file').click();function validNodes(a){return Array.isArray(a)&&a.every(n=>typeof n==='string'||Array.isArray(n)&&n.length===2&&typeof n[0]==='string'&&validNodes(n[1]))}$('#file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d)||!d.every(s=>Array.isArray(s)&&s.length===3&&typeof s[0]==='string'&&typeof s[1]==='string'&&validNodes(s[2])))throw Error();if(confirm('Thay thế quy trình hiện tại bằng dữ liệu nhập?')){data=d;closed.clear();update();toast('Đã nhập dữ liệu')}}catch(e){toast('Tệp JSON không hợp lệ')}finally{$('#file').value=''}};render();</script>
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"none","stateModelContext":"none","visualizationStyleVariables":{"--accent":"rgb(19, 52, 99)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(14, 14, 14)","--border":"rgba(255, 255, 255, 0.15)","--border-strong":"rgba(255, 255, 255, 0.2)","--card":"color-mix(in oklab, rgb(237, 237, 237) 5%, transparent)","--card-foreground":"rgb(237, 237, 237)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(226, 85, 7)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(237, 237, 237)","--input":"rgba(255, 255, 255, 0.2)","--muted":"color-mix(in srgb, rgb(237, 237, 237) 10%, transparent)","--muted-foreground":"rgb(175, 175, 175)","--popover":"rgb(33, 33, 33)","--popover-foreground":"rgb(237, 237, 237)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(13, 13, 13)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(2, 133, 255)","--secondary":"rgb(48, 48, 48)","--secondary-foreground":"rgb(237, 237, 237)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"0px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f79951","--viz-series-3":"#71d689","--viz-series-4":"#f28ec0","--viz-series-5":"#aa90f1","--viz-series-6":"#54ccc2"},"visualizationTheme":"dark"};</script>
+<style id="codex-visualization-host-theme">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!false) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (method) => {
+    void globalThis.openai.callTool("__codex_inline_visualization_input__", { method }).catch(() => {});
+  };
+  globalThis.addEventListener("pointerdown", () => report("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      report(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const bubbledClicks = new WeakSet();
+  const interactiveSelector = [
+    "button", "input", "select", "textarea", "label", "summary", "a[href]",
+    "audio[controls]", "video[controls]", "[onclick]", "[data-visualization-interactive]",
+    '[contenteditable]:not([contenteditable="false"])',
+    ...[
+      "button", "checkbox", "combobox", "gridcell", "link", "listbox",
+      "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio",
+      "scrollbar", "searchbox", "slider", "spinbutton", "switch", "tab",
+      "textbox", "treeitem",
+    ].map((role) => '[role~="' + role + '"]'),
+  ].join(",");
+
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches(interactiveSelector));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      element.hasAttribute("tabindex") && element.tabIndex >= 0) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => {
+      void globalThis.openai.callTool("__codex_inline_visualization_click__", {
+        ...(widgetControl ? {widgetControl: true} : {}),
+        isInteractive: isInteractiveTarget || event.defaultPrevented ||
+          (event.bubbles && !bubbledClicks.has(event)),
+      }).catch(() => {});
+    }, 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      event.shiftKey || !["ArrowLeft", "ArrowRight", "Escape"].includes(event.key)) {
+      return;
+    }
+    const target = event.composedPath().find((element) => element instanceof HTMLElement);
+    const editable = target?.closest("[contenteditable]");
+    const editing = target && (target.isContentEditable ||
+      (editable && editable.getAttribute("contenteditable") !== "false") ||
+      target.closest('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]'));
+    if (event.key !== "Escape" && editing) { return; }
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && globalThis.openai?.displayMode === "fullscreen") {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+<script>
+(() => {
+  const contentRange = document.createRange();
+  let waitingForStreamRoot = false ? document.querySelector("main") : null;
+  const markStreamReady = () => {
+    waitingForStreamRoot = null;
+    globalThis.removeEventListener("openai:set_globals", onStreamGlobals);
+    void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
+  };
+  const onStreamGlobals = (event) => {
+    const update = event.detail?.globals?.__appBlockStream;
+    if (update?.isFinal) {
+      markStreamReady();
+    } else if (update != null) {
+      scheduleHeightReport();
+    }
+  };
+  const measureChild = (child, bodyStyle) => {
+    const rect = child.getBoundingClientRect();
+    // Child margins can collapse above the root without adding to its height.
+    // The host adds body padding separately.
+    return Math.max(child.scrollHeight, rect.height) + Math.max(
+      0,
+      rect.top - document.body.getBoundingClientRect().top - parseFloat(bodyStyle.paddingTop),
+    );
+  };
+  let previousMeasurement = null;
+  let lastReportedHeight;
+  let heightReportTimer = null;
+  const reportHeight = () => {
+    const bodyChildren = Array.from(document.body.children).filter(
+      (element) =>
+        element.tagName !== "SCRIPT" &&
+        element.tagName !== "STYLE" &&
+        element.getAttribute("role") !== "tooltip",
+    );
+    const bodyStyle = globalThis.getComputedStyle(document.body);
+    const viewportWidth = globalThis.innerWidth;
+    const gutter = 2 * parseFloat(bodyStyle.getPropertyValue("--visualize-paint-gutter"));
+    // Follow the host inset even when the guest adds its own body padding.
+    const pageInset = parseFloat(bodyStyle.getPropertyValue("--page-content-inline-inset"));
+    const inlinePadding = Number.isFinite(pageInset) ? 2 * pageInset : gutter;
+    const contentWidth = Math.max(0, Math.round(viewportWidth - (
+      Number.isFinite(inlinePadding) ? inlinePadding : parseFloat(bodyStyle.paddingLeft) + parseFloat(bodyStyle.paddingRight)
+    )));
+    let contentHeight;
+    if (bodyChildren.length === 0) {
+      contentRange.selectNodeContents(document.body);
+      contentHeight = contentRange.getBoundingClientRect().height;
+    } else if (bodyChildren.length === 1) {
+      contentHeight = measureChild(bodyChildren[0], bodyStyle);
+    } else {
+      const bodyTop = document.body.getBoundingClientRect().top;
+      contentHeight = Math.max(
+        ...bodyChildren.map(
+          (bodyChild) => bodyChild.getBoundingClientRect().bottom - bodyTop,
+        ),
+      );
+    }
+    // A short first line is drawable before the chart is tall enough for a graphical preview.
+    // Check before deduplicating height: text can arrive inside a fixed-height empty box.
+    if (waitingForStreamRoot != null && contentWidth > 0 && (
+      contentHeight >= 32 ||
+      (contentHeight > 0 && waitingForStreamRoot.innerText.trim() !== "")
+    )) {
+      markStreamReady();
+    }
+    const viewportHeight = globalThis.innerHeight;
+    const previous = previousMeasurement;
+    const sameWidth = viewportWidth === previous?.viewportWidth && contentWidth === previous.contentWidth;
+    // At fractional zoom, innerHeight and CSS heights can round a pixel apart.
+    const matchesViewport = (height) => Math.abs(height - viewportHeight) <= 1;
+    const root = bodyChildren.length === 1 ? bodyChildren[0] : null;
+    const minimum = root && parseFloat(globalThis.getComputedStyle(root).minHeight);
+    let initialMinimum = matchesViewport(minimum) ? minimum : null;
+    let tracksViewportHeight = false;
+    if (
+      lastReportedHeight > 0 &&
+      initialMinimum != null &&
+      root === previous?.root &&
+      previous.initialMinimum != null
+    ) {
+      // Keep the same minimum while waiting for the host to resize the frame
+      // and when it acknowledges our height with the paint gutter added.
+      if (gutter > 0 && (
+        viewportHeight === previous.viewportHeight ||
+        matchesViewport(Math.ceil(lastReportedHeight) + gutter)
+      )) {
+        initialMinimum = previous.initialMinimum;
+        // A width-based minimum can match the viewport during a drag. Wait
+        // for a height-only resize before treating the match as feedback.
+        tracksViewportHeight = previous.tracksViewportHeight ||
+          (sameWidth && !matchesViewport(previous.viewportHeight));
+      }
+    }
+    previousMeasurement = {
+      contentHeight, contentWidth, viewportHeight, viewportWidth, root, initialMinimum, tracksViewportHeight,
+    };
+
+    // Measure wrapped content at the original minimum. Also correct any
+    // growth reported before the first height-only resize.
+    if (tracksViewportHeight && !matchesViewport(initialMinimum) && matchesViewport(contentHeight)) {
+      if (sameWidth && (previous.tracksViewportHeight || previous.viewportHeight === initialMinimum)) {
+        return;
+      }
+      const authoredStyle = root.getAttribute("style");
+      root.setAttribute("style", root.style.cssText + " min-height: " + initialMinimum + "px !important;");
+      try {
+        contentHeight = measureChild(root, bodyStyle);
+      } finally {
+        if (authoredStyle == null) {
+          root.removeAttribute("style");
+        } else {
+          root.setAttribute("style", authoredStyle);
+        }
+      }
+      if (sameWidth && contentHeight === lastReportedHeight) {
+        return;
+      }
+    } else if (
+      sameWidth &&
+      contentHeight - previous.contentHeight === viewportHeight - previous.viewportHeight
+    ) {
+      return;
+    }
+    lastReportedHeight = contentHeight;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_height__",
+        { height: contentHeight, width: contentWidth },
+      )
+      .catch(() => {});
+  };
+  const scheduleHeightReport = () => {
+    if (heightReportTimer != null) {
+      return;
+    }
+    // Offscreen frames can suspend animation callbacks while their content loads.
+    heightReportTimer = globalThis.setTimeout(() => {
+      heightReportTimer = null;
+      reportHeight();
+    }, 0);
+  };
+
+  const resizeObserver = new ResizeObserver(scheduleHeightReport);
+  const observeBodyChildren = () => {
+    for (const element of document.body.children) {
+      resizeObserver.observe(element);
+    }
+  };
+  resizeObserver.observe(document.body);
+  observeBodyChildren();
+  new MutationObserver(() => {
+    observeBodyChildren();
+    scheduleHeightReport();
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "height", "width"],
+  });
+  globalThis.addEventListener("resize", scheduleHeightReport);
+  if (waitingForStreamRoot != null) {
+    globalThis.addEventListener("openai:set_globals", onStreamGlobals);
+    if (globalThis.openai?.__appBlockStream?.isFinal) {
+      markStreamReady();
+    }
+  }
+  reportHeight();
+})();
+</script>
+<style>
+html, body {
+  scrollbar-width: none !important;
+  
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+</style>
+
+</body></html>
